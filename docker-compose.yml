@@ -1,0 +1,28 @@
+services:
+  # The Node.js application service
+  app:
+    build: .
+    # If the app fails or the server drops, let it restart automatically
+    restart: always
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    # Assuming your Express app listens on 3000 inside the container
+    expose:
+      - "3000"
+    # Wait until you map ports so only Nginx serves it to the outside world
+    # ports:
+    #   - "3000:3000"
+
+  # The Nginx Reverse Proxy service
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      # Map the Nginx container port 80 to host port 80 or 8080
+      - "80:80"
+    volumes:
+      # Bind mount our newly created nginx.conf into the container
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app # Ensure the app starts before Nginx
