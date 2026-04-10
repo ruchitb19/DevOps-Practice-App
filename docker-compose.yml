@@ -14,7 +14,7 @@ services:
     # ports:
     #   - "3000:3000"
 
-  # The Nginx Reverse Proxy service
+    # The Nginx Reverse Proxy service
   nginx:
     image: nginx:alpine
     restart: always
